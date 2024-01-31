@@ -59,3 +59,17 @@ header.append(headerTitle, navMenu, headerButtons);
 const test = document.createElement("div");
 test.classList.add("test");
 main.append(test);
+
+
+
+menuItemTheme.addEventListener("click", () => {
+    wrapper.classList.toggle("wrapper__light");
+    body.classList.toggle("body__light");
+    test.classList.toggle("test__light");
+    if(menuItemTheme.innerHTML === "Dark") {
+        menuItemTheme.innerHTML = "Light"
+    }
+    else {
+        menuItemTheme.innerHTML = "Dark";
+    }
+})

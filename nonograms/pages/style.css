@@ -24,12 +24,18 @@ h1 {
     font-family: cursive;
 }
 
+.body__light {
+    background: #cdab81;
+}
 .wrapper {
     width: 760px;
     height: 800px;
     margin: 20px auto 0;
     padding: 0 20px;
     background: #cdab81;
+}
+.wrapper__light {
+    background: #dac3b3;
 }
 /* header*****************************/
 
@@ -75,4 +81,7 @@ h1 {
     background: #dac3b3;
     width: 550px;
     height: 550px;
+}
+.test__light {
+    background: darkgray;
 }

@@ -1,0 +1,60 @@
+ol,
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+h1 {
+    margin: 0;
+    padding: 0;
+    font-size: 24px;
+}
+* {
+  transition: 0.35s ease-out;
+}
+
+.body {
+    user-select: none;
+    background: #4f4a45;
+    color: #4f4a45;
+    font-family: cursive;
+}
+
+.wrapper {
+    width: 760px;
+    height: 800px;
+    margin: 20px auto 0;
+    padding: 0 20px;
+    background: #cdab81;
+}
+/* header*****************************/
+
+.header {
+    display: flex;
+    column-gap: 60px;
+    align-items: center;
+    height: 50px;
+    font-size: 24px;
+}
+.header_menu {
+    display: flex;
+    column-gap: 20px;
+}
+.header_buttons {
+    margin-left: auto;
+}
+.header_buttons__mute {
+    background-image: url(../../nonograms/assets/icons/volume-mute.png);
+    background-position: center;
+    background-size: cover;
+    width: 35px;
+    height: 35px;
+}
+.menu_item:hover, .header_buttons__mute:hover {
+    cursor: pointer;
+    transform: scale(1.1);
+}

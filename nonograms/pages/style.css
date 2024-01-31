@@ -39,6 +39,7 @@ h1 {
     align-items: center;
     height: 50px;
     font-size: 24px;
+    border-bottom: solid 3px #4f4a45;
 }
 .header_menu {
     display: flex;
@@ -54,7 +55,24 @@ h1 {
     width: 35px;
     height: 35px;
 }
-.menu_item:hover, .header_buttons__mute:hover {
+.header_buttons__up {
+    background-image: url(../../nonograms/assets/icons/volume-up.png);
+}
+.menu_item:hover {
     cursor: pointer;
     transform: scale(1.1);
+}
+.header_buttons__mute:hover {
+    cursor: pointer;
+}
+.main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 80%;
+}
+.test {
+    background: #dac3b3;
+    width: 550px;
+    height: 550px;
 }

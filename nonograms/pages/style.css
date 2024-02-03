@@ -77,11 +77,32 @@ h1 {
     justify-content: center;
     height: 80%;
 }
-.test {
+.playground {
+    display: flex;
+    flex-direction: column;
     background: #dac3b3;
-    width: 550px;
-    height: 550px;
+    box-sizing: border-box;
 }
-.test__light {
+.playground__light {
     background: darkgray;
+}
+
+/* стилизуем игровое поле */
+.row {
+    display: flex;
+    box-sizing: border-box;
+}
+.cell {
+    margin:-1px 0 0 -1px;
+    width: 3em;
+    height: 3em;
+    background-color: bisque;
+    border: solid 1px;
+    box-sizing: border-box;
+}
+.cell:hover {
+    cursor: pointer;
+}
+.cell_black {
+    background-color: #4f4a45;
 }

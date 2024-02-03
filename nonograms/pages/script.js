@@ -47,8 +47,17 @@ const headerButtonsMute = document.createElement("div");
 headerButtonsMute.classList.add("header_buttons__mute", "button");
 headerButtons.append(headerButtonsMute);
 headerButtonsMute.style.backgroundImage
+
 //слушатель выключения звука******************************************
+const audioClick = new Audio("../assets/sound/click.mp3");
+audioClick.muted = true;
 headerButtonsMute.addEventListener("click", (ev) => {
+    if (audioClick.muted) {
+        audioClick.muted = false;
+    }
+    else {
+        audioClick.muted = true;
+    }
     ev.currentTarget.classList.toggle("header_buttons__up");
 })
 
@@ -56,16 +65,16 @@ headerMenu.append(menuItemSelect, menuItemReplay, menuItemSave, menuItemTheme);
 navMenu.append(headerMenu);
 header.append(headerTitle, navMenu, headerButtons);
 
-const test = document.createElement("div");
-test.classList.add("test");
-main.append(test);
+const playground = document.createElement("div");
+playground.classList.add("playground");
+main.append(playground);
 
 
-
+// переключение темной-светлой темы
 menuItemTheme.addEventListener("click", () => {
     wrapper.classList.toggle("wrapper__light");
     body.classList.toggle("body__light");
-    test.classList.toggle("test__light");
+    test.classList.toggle("playground__light");
     if(menuItemTheme.innerHTML === "Dark") {
         menuItemTheme.innerHTML = "Light"
     }
@@ -73,3 +82,65 @@ menuItemTheme.addEventListener("click", () => {
         menuItemTheme.innerHTML = "Dark";
     }
 })
+
+const arrPlay = [
+    [1, 0, 0, 0, 1],
+    [0, 1, 0, 1, 0],
+    [0, 0, 1, 0, 0],
+    [0, 1, 0, 1, 0],
+    [1, 0, 0, 0, 1],
+];
+
+//заполняем игровое поле
+for (let i = 0; i < arrPlay.length; i++) {
+    const row = document.createElement("div");
+    row.classList.add(`row`);
+    playground.append(row);
+    for (let j = 0; j < arrPlay[i].length; j++) {
+        const cell = document.createElement("div");
+        cell.classList.add("cell");
+        row.append(cell);
+        cell.dataset.y = `${i}`;
+        cell.dataset.x = `${j}`;
+    }
+}
+// создаем копию массива задания
+const arrayAnswer = arrPlay.map((element) => element.map((element) => element));
+// заполняем массив нолями
+
+for (let i = 0; i < arrayAnswer.length; i++) {
+    arrayAnswer[i].fill(0);
+}
+// пишем функцию проверки победы игрока
+function checkWin () {
+    for (let i = 0; i < arrayAnswer.length; i++) {
+        for (let j = 0; j < arrayAnswer[i].length; j++) {
+            if (arrayAnswer[i][j] != arrPlay[i][j]) {
+                return false
+            }
+        }
+    }
+    return true;
+}
+
+// вешаем слушатель на каждую ячейку для левого клика
+const arrCell = document.querySelectorAll('.cell');
+for (let i = 0; i < arrCell.length; i++) {
+    arrCell[i].addEventListener("click", (event) => {
+        audioClick.play();
+        event.currentTarget.classList.toggle("cell_black");
+        const x = event.currentTarget.dataset.x;
+        const y = event.currentTarget.dataset.y;
+// проверяем - была-ли нажата уже эта ячейка
+        if (arrayAnswer[y][x] === 1) {
+            arrayAnswer[y][x] = 0;
+        }
+        else {
+            arrayAnswer[y][x] = 1;
+        }
+        if (checkWin()) {
+            console.log(checkWin());
+            window.alert("Вы победили, поздравляю");
+        }
+    })
+}

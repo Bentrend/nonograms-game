@@ -28,7 +28,7 @@ h1 {
     background: #cdab81;
 }
 .wrapper {
-    width: 760px;
+    max-width: 760px;
     height: 800px;
     margin: 20px auto 0;
     padding: 0 20px;

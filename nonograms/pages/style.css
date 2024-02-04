@@ -72,10 +72,44 @@ h1 {
     cursor: pointer;
 }
 .main {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+}
+.play-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 24px;
+}
+.play-reset, .play-timer, .play-pause {
+    border: solid 1px;
+    border-radius: 7px;
+    width: 100px;
+    text-align: center;
+}
+.play-pause_active {
+    cursor: pointer;
+    background-color: #4f4a45;
+    color: bisque;
+}
+.play-reset:hover, .play-pause:hover {
+    cursor: pointer;
+    background-color: #4f4a45;
+    color: bisque;
+}
+.play-area {
+    margin-top: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 80%;
+    height: auto;
+}
+.main_column-left {
+    align-self: flex-end;
+}
+.help-up {
+    display: flex;
 }
 .playground {
     display: flex;
@@ -92,7 +126,10 @@ h1 {
     display: flex;
     box-sizing: border-box;
 }
-.cell {
+.cell, .cell-help {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     margin:-1px 0 0 -1px;
     width: 3em;
     height: 3em;

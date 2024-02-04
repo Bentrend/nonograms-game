@@ -8,6 +8,24 @@ const header = document.createElement("header");
 header.classList.add("header");
 const main = document.createElement("main");
 main.classList.add("main");
+// создаем блоки в main *****************************************
+const playArea = document.createElement("div");
+playArea.classList.add("play-area");
+const playButtons = document.createElement("div");
+playButtons.classList.add("play-buttons");
+
+const playReset = document.createElement("div");
+playReset.classList.add("play-reset");
+playReset.innerHTML = "Restart";
+
+const playPause = document.createElement("div");
+playPause.classList.add("play-pause");
+playPause.innerHTML = "Pause";
+
+const playTimer = document.createElement("div");
+playTimer.classList.add("play-timer");
+playTimer.innerHTML = "00:00";
+
 const footer = document.createElement("footer");
 footer.classList.add("footer");
 wrapper.append(header, main, footer);
@@ -64,17 +82,124 @@ headerButtonsMute.addEventListener("click", (ev) => {
 headerMenu.append(menuItemSelect, menuItemReplay, menuItemSave, menuItemTheme);
 navMenu.append(headerMenu);
 header.append(headerTitle, navMenu, headerButtons);
+const arrPlay = [
+    [1, 0, 0, 0, 1],
+    [0, 1, 0, 1, 0],
+    [0, 0, 1, 0, 0],
+    [0, 1, 0, 1, 0],
+    [1, 0, 0, 0, 1]
+];
 
+// создаем массив подсказок сверху
+let arrHelpUp = [];
+
+for (let i = 0; i < arrPlay[0].length; i++) {
+    let arrColumn = [];
+    let count = 0;
+    for (let j = 0; j < arrPlay.length; j++) {
+
+        if (arrPlay[j][i] === 1) {
+            count++
+        }
+        if (arrPlay[j][i] === 0 || j === arrPlay.length - 1) {
+            if (count) {
+                arrColumn.push(count);
+            }
+            count = 0;
+        }
+    }
+    arrHelpUp.push(arrColumn);
+}
+
+//создаем массив подсказок слева
+
+let arrHelpLeft = [];
+for (let i = 0; i < arrPlay.length; i++) {
+    let arrRow = [];
+    let count = 0;
+    for (let j = 0; j < arrPlay[i].length; j ++) {
+        if (arrPlay[i][j]) {
+            count++
+        }
+       if (!arrPlay[i][j] || j === arrPlay[i].length - 1) {
+            if(count) {
+                arrRow.push(count)
+            };
+            count = 0;
+        }
+    }
+    arrHelpLeft.push(arrRow);
+}
+
+
+// создаем игровое поле
+const helpUp = document.createElement("div");
+helpUp.classList.add("help-up");
+
+// заполняем верхние подсказки
+
+for (let i = 0; i < arrPlay[0].length; i++) {
+    const column = document.createElement("div");
+    column.classList.add(`column`);
+    helpUp.append(column);
+    for (let j = 0; j < 5; j++) {
+        const cell = document.createElement("div");
+        if (!arrHelpUp[i][j]) {
+            cell.innerHTML = ``;
+        }
+        else {
+            cell.innerHTML = `${arrHelpUp[i][j]}`;
+        }
+        
+        cell.classList.add("cell-help");
+        column.prepend(cell);
+    }
+}
+
+const helpLeft = document.createElement("div");
+helpLeft.classList.add("help-left");
+
+// заполняем левые подсказки
+
+for (let i = 0; i < arrPlay.length; i++) {
+    const row = document.createElement("div");
+    row.classList.add(`row`);
+    helpLeft.append(row);
+    for (let j = 0; j < 5; j++) {
+        const cell = document.createElement("div");
+        if (arrHelpLeft[i][j]) {
+            cell.innerHTML = `${arrHelpLeft[i][j]}`;
+        }
+        else {
+            cell.innerHTML = ``;
+        }
+        cell.classList.add("cell-help");
+        row.prepend(cell);
+    }
+}
 const playground = document.createElement("div");
 playground.classList.add("playground");
-main.append(playground);
+
+
+const mainColumnLeft = document.createElement("div");
+mainColumnLeft.classList.add("main_column-left");
+mainColumnLeft.append(helpLeft);
+
+const mainColumnRight = document.createElement("div");
+mainColumnRight.classList.add("main_column-right")
+mainColumnRight.append(helpUp, playground);
+
+main.append(playButtons, playArea);
+playButtons.append(playReset, playPause, playTimer)
+playArea.append(mainColumnLeft, mainColumnRight)
+
+
 
 
 // переключение темной-светлой темы
 menuItemTheme.addEventListener("click", () => {
     wrapper.classList.toggle("wrapper__light");
     body.classList.toggle("body__light");
-    test.classList.toggle("playground__light");
     if(menuItemTheme.innerHTML === "Dark") {
         menuItemTheme.innerHTML = "Light"
     }
@@ -83,13 +208,6 @@ menuItemTheme.addEventListener("click", () => {
     }
 })
 
-const arrPlay = [
-    [1, 0, 0, 0, 1],
-    [0, 1, 0, 1, 0],
-    [0, 0, 1, 0, 0],
-    [0, 1, 0, 1, 0],
-    [1, 0, 0, 0, 1],
-];
 
 //заполняем игровое поле
 for (let i = 0; i < arrPlay.length; i++) {
@@ -107,10 +225,13 @@ for (let i = 0; i < arrPlay.length; i++) {
 // создаем копию массива задания
 const arrayAnswer = arrPlay.map((element) => element.map((element) => element));
 // заполняем массив нолями
-
-for (let i = 0; i < arrayAnswer.length; i++) {
-    arrayAnswer[i].fill(0);
+function nullAnswer () {
+    for (let i = 0; i < arrayAnswer.length; i++) {
+        arrayAnswer[i].fill(0);
+    }
 }
+nullAnswer()
+
 // пишем функцию проверки победы игрока
 function checkWin () {
     for (let i = 0; i < arrayAnswer.length; i++) {
@@ -123,10 +244,45 @@ function checkWin () {
     return true;
 }
 
+// делаем секундомер
+let countClick = 0;
+let sec = 0;
+let min = 0;
+let timerActive = false;
+const secundomer = setInterval(() => {
+    if (timerActive) {
+        sec++;
+        if (sec >= 10) {
+            playTimer.textContent = `0${min}:${sec}`;
+        }
+        if (sec < 10) {
+            playTimer.textContent = `0${min}:0${sec}`;
+        } 
+        if (sec >= 60) {
+            min++;
+            sec = 0;
+            playTimer.textContent = `0${min}:0${sec}`;
+        }
+        if (min >= 10 && sec < 10) {
+            playTimer.textContent = `${min}:0${sec}`;
+        }
+        if (min >= 10) {
+            playTimer.textContent = `${min}:${sec}`;
+        }
+    }
+        
+        
+    }, 1000);
+
+
 // вешаем слушатель на каждую ячейку для левого клика
 const arrCell = document.querySelectorAll('.cell');
 for (let i = 0; i < arrCell.length; i++) {
     arrCell[i].addEventListener("click", (event) => {
+        countClick++;
+        if(countClick === 1) {
+            timerActive = true;
+        }
         audioClick.play();
         event.currentTarget.classList.toggle("cell_black");
         const x = event.currentTarget.dataset.x;
@@ -144,3 +300,32 @@ for (let i = 0; i < arrCell.length; i++) {
         }
     })
 }
+// делаем кнопку рестарт
+playReset.addEventListener ("click", () => {
+    for (let i = 0; i < arrCell.length; i++) {
+        arrCell[i].classList.remove("cell_black");
+    };
+    nullAnswer();
+    countClick = 0;
+    timerActive = false;
+    min = 0;
+    sec = 0;
+    playTimer.textContent = `00:00`;
+    playPause.classList.remove("play-pause_active");
+});
+// делаем кнопку паузы
+
+playPause.addEventListener("click", () =>{
+    if (countClick >= 1) {
+    if (timerActive === true && countClick >= 1) {
+        playPause.classList.toggle("play-pause_active");
+        timerActive = false
+    }
+    else {
+        timerActive = true;
+        playPause.classList.toggle("play-pause_active");
+    }
+}
+    console.log(timerActive);
+})
+

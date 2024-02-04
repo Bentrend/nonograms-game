@@ -1,3 +1,6 @@
+import play from "../../nonograms/json/task.json" assert { type: "json" };
+// выбираем игровое задание из json файла (массив заданий)
+const arrPlay = play[4].task;
 const body = document.querySelector("body");
 body.classList.add("body");
 const wrapper = document.createElement("div");
@@ -82,13 +85,7 @@ headerButtonsMute.addEventListener("click", (ev) => {
 headerMenu.append(menuItemSelect, menuItemReplay, menuItemSave, menuItemTheme);
 navMenu.append(headerMenu);
 header.append(headerTitle, navMenu, headerButtons);
-const arrPlay = [
-    [1, 0, 0, 0, 1],
-    [0, 1, 0, 1, 0],
-    [0, 0, 1, 0, 0],
-    [0, 1, 0, 1, 0],
-    [1, 0, 0, 0, 1]
-];
+
 
 // создаем массив подсказок сверху
 let arrHelpUp = [];

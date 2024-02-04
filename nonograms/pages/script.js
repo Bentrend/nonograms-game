@@ -17,10 +17,6 @@ playArea.classList.add("play-area");
 const playButtons = document.createElement("div");
 playButtons.classList.add("play-buttons");
 
-const playReset = document.createElement("div");
-playReset.classList.add("play-reset");
-playReset.innerHTML = "Restart";
-
 const playPause = document.createElement("div");
 playPause.classList.add("play-pause");
 playPause.innerHTML = "Pause";
@@ -187,7 +183,7 @@ mainColumnRight.classList.add("main_column-right")
 mainColumnRight.append(helpUp, playground);
 
 main.append(playButtons, playArea);
-playButtons.append(playReset, playPause, playTimer)
+playButtons.append(playPause, playTimer)
 playArea.append(mainColumnLeft, mainColumnRight)
 
 
@@ -298,7 +294,7 @@ for (let i = 0; i < arrCell.length; i++) {
     })
 }
 // делаем кнопку рестарт
-playReset.addEventListener ("click", () => {
+menuItemReplay.addEventListener ("click", () => {
     for (let i = 0; i < arrCell.length; i++) {
         arrCell[i].classList.remove("cell_black");
     };

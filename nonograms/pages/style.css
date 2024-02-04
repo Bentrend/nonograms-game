@@ -110,6 +110,10 @@ h1 {
 }
 .help-up {
     display: flex;
+    border-bottom: solid 3px;
+}
+.help-left {
+    border-right: solid 3px;
 }
 .playground {
     display: flex;

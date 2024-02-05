@@ -190,15 +190,22 @@ h1 {
     }
 
     .cell, .cell-help {
-        width: 1.3em;
-        height: 1.3em;
+        width: 4vw;
+        height: 4vw;
     }
     .cell-mini {
-        width: 0.433em;
-        height: 0.433em;
+        width: 1vw;
+        height: 1vw;
     }
     .miniature {
-        height: calc(5 * 1.375em);
+        height: 21.25vw;
     }
 
+}
+@media (max-width: 480px) {
+    
+    .header {
+        font-size: 14px;
+        column-gap: 10px;
+    }
 }

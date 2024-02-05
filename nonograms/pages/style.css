@@ -114,8 +114,8 @@ h1 {
 }
 
 .cell-mini {
-    width: 1em;
-    height: 1em;
+    width: 0.5em;
+    height: 0.5em;
 }
 .cell-mini_black {
     background-color: #4f4a45;
@@ -131,7 +131,7 @@ h1 {
     border: solid 3px;
 }
 .miniature {
-    height: 245px;
+    height: calc(5 * 1.573em);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -163,8 +163,8 @@ h1 {
     align-items: center;
     justify-content: center;
     /* margin:-1px 0 0 -1px; */
-    width: 3em;
-    height: 3em;
+    width: 1.5em;
+    height: 1.5em;
     background-color: bisque;
     border: solid 1px;
     box-sizing: border-box;

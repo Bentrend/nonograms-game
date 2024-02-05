@@ -36,6 +36,10 @@ const giveUp = document.createElement("div");
 giveUp.classList.add("give-up-button");
 giveUp.textContent = "give up";
 
+// подпись вы проиграли
+const titleLose = document.createElement("div");
+titleLose.classList.add("title-lose");
+
 
 const footer = document.createElement("footer");
 footer.classList.add("footer");
@@ -196,7 +200,7 @@ const mainColumnRight = document.createElement("div");
 mainColumnRight.classList.add("main_column-right")
 mainColumnRight.append(helpUp, playground);
 
-main.append(playButtons, playArea, giveUp);
+main.append(playButtons, playArea, giveUp, titleLose);
 playButtons.append(playPause, taskName, playTimer)
 playArea.append(mainColumnLeft, mainColumnRight)
 
@@ -354,6 +358,7 @@ menuItemReplay.addEventListener ("click", () => {
     sec = 0;
     playTimer.textContent = `00:00`;
     playPause.classList.remove("play-pause_active");
+    titleLose.textContent = ""
 });
 
 // делаем кнопку паузы
@@ -371,5 +376,29 @@ playPause.addEventListener("click", () =>{
     }
 }
     console.log(timerActive);
+})
+
+// делаем кнопку сдаться 
+const audioLose = new Audio("../assets/sound/lose.mp3");
+// функция поиска нужной клетки на странице
+function searchCell (n, m) {
+    for (let k = 0; k < arrCell.length; k ++) {
+        if (arrCell[k].dataset.x == m && arrCell[k].dataset.y == n) {
+           arrCell[k].classList.add("cell_black");
+           arrCellMini[k].classList.add("cell-mini_black");
+        }
+    }
+}
+giveUp.addEventListener("click", (event) => {
+    menuItemReplay.click()
+    for (let i = 0; i < arrPlay.length; i++) {
+        for (let j = 0; j < arrPlay[i].length; j++) {
+            if (arrPlay[i][j]) {
+                searchCell(i, j);
+            }
+        }
+    }
+    titleLose.textContent = "Вы проиграли!!";
+    audioLose.play();
 })
 

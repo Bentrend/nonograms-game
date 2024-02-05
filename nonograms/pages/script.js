@@ -209,6 +209,7 @@ for (let i = 0; i < arrPlay.length; i++) {
     playground.append(row);
     for (let j = 0; j < arrPlay[i].length; j++) {
         const cell = document.createElement("div");
+        cell.textContent = "X";
         cell.classList.add("cell");
         row.append(cell);
         cell.dataset.y = `${i}`;
@@ -269,7 +270,7 @@ const secundomer = setInterval(() => {
     }, 1000);
 
 
-// вешаем слушатель на каждую ячейку для левого клика
+// вешаем слушатель на каждую ячейку для левого клика и правого клика
 const arrCell = document.querySelectorAll('.cell');
 for (let i = 0; i < arrCell.length; i++) {
     arrCell[i].addEventListener("click", (event) => {
@@ -295,11 +296,24 @@ for (let i = 0; i < arrCell.length; i++) {
             }
         }
     })
+    arrCell[i].addEventListener("contextmenu", (event) => {
+        event.preventDefault();
+        if (pausePress === false) {
+            countClick++;
+            if (countClick === 1) {
+                timerActive = true;
+            }
+            event.target.classList.toggle("cell-show");
+        }
+    })
 }
+
+
+
 // делаем кнопку рестарт
 menuItemReplay.addEventListener ("click", () => {
     for (let i = 0; i < arrCell.length; i++) {
-        arrCell[i].classList.remove("cell_black");
+        arrCell[i].classList.remove("cell_black", "cell-show");
     };
     nullAnswer();
     pausePress = false;

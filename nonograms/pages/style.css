@@ -130,6 +130,15 @@ h1 {
     display: flex;
     box-sizing: border-box;
 }
+.cell {
+  text-indent: 300%;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.cell-show {
+    text-indent: 0;
+    transition: all 0s;
+}
 .cell, .cell-help {
     display: flex;
     align-items: center;

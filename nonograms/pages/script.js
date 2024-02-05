@@ -242,6 +242,7 @@ let countClick = 0;
 let sec = 0;
 let min = 0;
 let timerActive = false;
+let pausePress = false;
 const secundomer = setInterval(() => {
     if (timerActive) {
         sec++;
@@ -272,24 +273,26 @@ const secundomer = setInterval(() => {
 const arrCell = document.querySelectorAll('.cell');
 for (let i = 0; i < arrCell.length; i++) {
     arrCell[i].addEventListener("click", (event) => {
-        countClick++;
-        if(countClick === 1) {
-            timerActive = true;
-        }
-        audioClick.play();
-        event.currentTarget.classList.toggle("cell_black");
-        const x = event.currentTarget.dataset.x;
-        const y = event.currentTarget.dataset.y;
-// проверяем - была-ли нажата уже эта ячейка
-        if (arrayAnswer[y][x] === 1) {
-            arrayAnswer[y][x] = 0;
-        }
-        else {
-            arrayAnswer[y][x] = 1;
-        }
-        if (checkWin()) {
-            console.log(checkWin());
-            window.alert("Вы победили, поздравляю");
+        if (pausePress === false) {
+            countClick++;
+            if (countClick === 1) {
+                timerActive = true;
+            }
+            audioClick.play();
+            event.currentTarget.classList.toggle("cell_black");
+            const x = event.currentTarget.dataset.x;
+            const y = event.currentTarget.dataset.y;
+            // проверяем - была-ли нажата уже эта ячейка
+            if (arrayAnswer[y][x] === 1) {
+                arrayAnswer[y][x] = 0;
+            }
+            else {
+                arrayAnswer[y][x] = 1;
+            }
+            if (checkWin()) {
+                console.log(checkWin());
+                window.alert("Вы победили, поздравляю!!!!");
+            }
         }
     })
 }
@@ -299,6 +302,7 @@ menuItemReplay.addEventListener ("click", () => {
         arrCell[i].classList.remove("cell_black");
     };
     nullAnswer();
+    pausePress = false;
     countClick = 0;
     timerActive = false;
     min = 0;
@@ -306,16 +310,18 @@ menuItemReplay.addEventListener ("click", () => {
     playTimer.textContent = `00:00`;
     playPause.classList.remove("play-pause_active");
 });
-// делаем кнопку паузы
 
+// делаем кнопку паузы
 playPause.addEventListener("click", () =>{
     if (countClick >= 1) {
     if (timerActive === true && countClick >= 1) {
         playPause.classList.toggle("play-pause_active");
-        timerActive = false
+        timerActive = false;
+        pausePress = true;
     }
     else {
         timerActive = true;
+        pausePress = false;
         playPause.classList.toggle("play-pause_active");
     }
 }

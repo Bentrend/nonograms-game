@@ -85,17 +85,19 @@ headerButtonsMute.style.backgroundImage
 const audioClick = new Audio("../assets/sound/click.mp3");
 const audioWin = new Audio("../assets/sound/win.mp3");
 const audioLose = new Audio("../assets/sound/lose.mp3");
-const muted = true
+let muted = true
 audioClick.muted = true;
 audioWin.muted = true;
 audioLose.muted = true;
 headerButtonsMute.addEventListener("click", (ev) => {
     if (muted) {
+        muted = false;
         audioClick.muted = false;
         audioWin.muted = false;
         audioLose.muted = false;
     }
     else {
+        muted = true;
         audioClick.muted = true;
         audioWin.muted = true;
         audioLose.muted = true;
@@ -356,6 +358,7 @@ for (let i = 0; i < arrCell.length; i++) {
 
 // делаем кнопку рестарт
 menuItemReplay.addEventListener ("click", () => {
+    console.log(audioClick.muted);
     for (let i = 0; i < arrCell.length; i++) {
         arrCell[i].classList.remove("cell_black", "cell-show");
         arrCellMini[i].classList.remove("cell-mini_black");
@@ -368,7 +371,7 @@ menuItemReplay.addEventListener ("click", () => {
     sec = 0;
     playTimer.textContent = `00:00`;
     playPause.classList.remove("play-pause_active");
-    titleLose.textContent = ""
+    titleLose.textContent = "";
 });
 
 // делаем кнопку паузы

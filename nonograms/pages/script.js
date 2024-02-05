@@ -173,10 +173,12 @@ for (let i = 0; i < arrPlay.length; i++) {
 const playground = document.createElement("div");
 playground.classList.add("playground");
 
+const miniature = document.createElement("dic");
+miniature.classList.add("miniature");
 
 const mainColumnLeft = document.createElement("div");
 mainColumnLeft.classList.add("main_column-left");
-mainColumnLeft.append(helpLeft);
+mainColumnLeft.append(miniature, helpLeft);
 
 const mainColumnRight = document.createElement("div");
 mainColumnRight.classList.add("main_column-right")
@@ -206,14 +208,22 @@ menuItemTheme.addEventListener("click", () => {
 for (let i = 0; i < arrPlay.length; i++) {
     const row = document.createElement("div");
     row.classList.add(`row`);
+    const rowMini = document.createElement("div");
+    rowMini.classList.add("row-mini");
     playground.append(row);
+    miniature.append(rowMini);
     for (let j = 0; j < arrPlay[i].length; j++) {
         const cell = document.createElement("div");
+        const cellMini = document.createElement("div");
+        cellMini.classList.add("cell-mini");
         cell.textContent = "X";
         cell.classList.add("cell");
         row.append(cell);
+        rowMini.append(cellMini);
         cell.dataset.y = `${i}`;
         cell.dataset.x = `${j}`;
+        cellMini.dataset.y = `${i}`;
+        cellMini.dataset.x = `${j}`;
     }
 }
 // создаем копию массива задания
@@ -272,6 +282,8 @@ const secundomer = setInterval(() => {
 
 // вешаем слушатель на каждую ячейку для левого клика и правого клика
 const arrCell = document.querySelectorAll('.cell');
+const arrCellMini = document.querySelectorAll('.cell-mini');
+
 for (let i = 0; i < arrCell.length; i++) {
     arrCell[i].addEventListener("click", (event) => {
         if (pausePress === false) {
@@ -283,6 +295,13 @@ for (let i = 0; i < arrCell.length; i++) {
             event.currentTarget.classList.toggle("cell_black");
             const x = event.currentTarget.dataset.x;
             const y = event.currentTarget.dataset.y;
+            /////////////////////////////////////////////////////////////////
+            for (let i = 0; i < arrCellMini.length; i++) {
+                if (arrCellMini[i].dataset.x === event.currentTarget.dataset.x && arrCellMini[i].dataset.y === event.currentTarget.dataset.y) {
+                    arrCellMini[i].classList.toggle("cell-mini_black");
+                }
+            }
+            /////////////////////////////////////////////////////////////////
             // проверяем - была-ли нажата уже эта ячейка
             if (arrayAnswer[y][x] === 1) {
                 arrayAnswer[y][x] = 0;
@@ -314,6 +333,7 @@ for (let i = 0; i < arrCell.length; i++) {
 menuItemReplay.addEventListener ("click", () => {
     for (let i = 0; i < arrCell.length; i++) {
         arrCell[i].classList.remove("cell_black", "cell-show");
+        arrCellMini[i].classList.remove("cell-mini_black");
     };
     nullAnswer();
     pausePress = false;

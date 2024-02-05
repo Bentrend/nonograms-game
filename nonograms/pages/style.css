@@ -110,23 +110,42 @@ h1 {
 }
 .help-up {
     display: flex;
-    border-bottom: solid 3px;
+    border: solid 3px;
+}
+
+.cell-mini {
+    width: 1em;
+    height: 1em;
+}
+.cell-mini_black {
+    background-color: #4f4a45;
 }
 .help-left {
-    border-right: solid 3px;
+    border: solid 3px;
 }
 .playground {
     display: flex;
     flex-direction: column;
     background: #dac3b3;
     box-sizing: border-box;
+    border: solid 3px;
+}
+.miniature {
+    height: 245px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    background-color: beige;
+    border: solid 3px;
 }
 .playground__light {
     background: darkgray;
 }
 
 /* стилизуем игровое поле */
-.row {
+.row, .row-mini {
     display: flex;
     box-sizing: border-box;
 }
@@ -143,7 +162,7 @@ h1 {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin:-1px 0 0 -1px;
+    /* margin:-1px 0 0 -1px; */
     width: 3em;
     height: 3em;
     background-color: bisque;

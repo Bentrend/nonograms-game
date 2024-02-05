@@ -83,13 +83,22 @@ headerButtonsMute.style.backgroundImage
 
 //слушатель выключения звука******************************************
 const audioClick = new Audio("../assets/sound/click.mp3");
+const audioWin = new Audio("../assets/sound/win.mp3");
+const audioLose = new Audio("../assets/sound/lose.mp3");
+const muted = true
 audioClick.muted = true;
+audioWin.muted = true;
+audioLose.muted = true;
 headerButtonsMute.addEventListener("click", (ev) => {
-    if (audioClick.muted) {
+    if (muted) {
         audioClick.muted = false;
+        audioWin.muted = false;
+        audioLose.muted = false;
     }
     else {
         audioClick.muted = true;
+        audioWin.muted = true;
+        audioLose.muted = true;
     }
     ev.currentTarget.classList.toggle("header_buttons__up");
 })
@@ -327,6 +336,7 @@ for (let i = 0; i < arrCell.length; i++) {
             if (checkWin()) {
                 timerActive = false;
                 window.alert("Вы победили, поздравляю!!!!");
+                audioWin.play();
             }
         }
     })
@@ -379,7 +389,6 @@ playPause.addEventListener("click", () =>{
 })
 
 // делаем кнопку сдаться 
-const audioLose = new Audio("../assets/sound/lose.mp3");
 // функция поиска нужной клетки на странице
 function searchCell (n, m) {
     for (let k = 0; k < arrCell.length; k ++) {

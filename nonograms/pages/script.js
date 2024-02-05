@@ -1,6 +1,6 @@
 import play from "../../nonograms/json/task.json" assert { type: "json" };
 // выбираем игровое задание из json файла (массив заданий)
-const idTask = 1;
+const idTask = 2;
 const arrPlay = play[idTask].task;
 const body = document.querySelector("body");
 body.classList.add("body");

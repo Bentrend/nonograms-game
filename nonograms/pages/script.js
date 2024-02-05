@@ -1,6 +1,6 @@
 import play from "../../nonograms/json/task.json" assert { type: "json" };
 // выбираем игровое задание из json файла (массив заданий)
-const arrPlay = play[1].task;
+const arrPlay = play[11].task;
 const body = document.querySelector("body");
 body.classList.add("body");
 const wrapper = document.createElement("div");
@@ -43,7 +43,7 @@ headerMenu.classList.add("header_menu")
 
 const menuItemSelect = document.createElement("li");
 menuItemSelect.classList.add("menu_item", "select");
-menuItemSelect.innerHTML = "Select level";
+menuItemSelect.innerHTML = "Level";
 
 const menuItemReplay = document.createElement("li");
 menuItemReplay.classList.add("menu_item", "replay");
@@ -295,13 +295,12 @@ for (let i = 0; i < arrCell.length; i++) {
             event.currentTarget.classList.toggle("cell_black");
             const x = event.currentTarget.dataset.x;
             const y = event.currentTarget.dataset.y;
-            /////////////////////////////////////////////////////////////////
+    // заполнение миниатюры
             for (let i = 0; i < arrCellMini.length; i++) {
                 if (arrCellMini[i].dataset.x === event.currentTarget.dataset.x && arrCellMini[i].dataset.y === event.currentTarget.dataset.y) {
                     arrCellMini[i].classList.toggle("cell-mini_black");
                 }
             }
-            /////////////////////////////////////////////////////////////////
             // проверяем - была-ли нажата уже эта ячейка
             if (arrayAnswer[y][x] === 1) {
                 arrayAnswer[y][x] = 0;
@@ -310,7 +309,7 @@ for (let i = 0; i < arrCell.length; i++) {
                 arrayAnswer[y][x] = 1;
             }
             if (checkWin()) {
-                console.log(checkWin());
+                timerActive = false;
                 window.alert("Вы победили, поздравляю!!!!");
             }
         }

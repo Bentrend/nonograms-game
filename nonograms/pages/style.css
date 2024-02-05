@@ -175,3 +175,30 @@ h1 {
 .cell_black {
     background-color: #4f4a45;
 }
+
+@media (max-width: 636px) {
+    
+    .header {
+        /* font-size: 16px; */
+        column-gap: 20px;
+    }
+}
+@media (max-width: 550px) {
+    
+    .header {
+        font-size: 16px;
+    }
+
+    .cell, .cell-help {
+        width: 1.3em;
+        height: 1.3em;
+    }
+    .cell-mini {
+        width: 0.433em;
+        height: 0.433em;
+    }
+    .miniature {
+        height: calc(5 * 1.375em);
+    }
+
+}

@@ -1,6 +1,7 @@
 import play from "../../nonograms/json/task.json" assert { type: "json" };
 // выбираем игровое задание из json файла (массив заданий)
-const arrPlay = play[2].task;
+const idTask = 1;
+const arrPlay = play[idTask].task;
 const body = document.querySelector("body");
 body.classList.add("body");
 const wrapper = document.createElement("div");
@@ -23,11 +24,18 @@ playPause.innerHTML = "Pause";
 
 const taskName = document.createElement("div");
 taskName.classList.add("task-name");
-taskName.textContent = `Task: ${play[2].description}`;
+taskName.textContent = `Task: ${play[idTask].description}`;
 
 const playTimer = document.createElement("div");
 playTimer.classList.add("play-timer");
 playTimer.innerHTML = "00:00";
+
+
+// кнопка сдаваться
+const giveUp = document.createElement("div");
+giveUp.classList.add("give-up-button");
+giveUp.textContent = "give up";
+
 
 const footer = document.createElement("footer");
 footer.classList.add("footer");
@@ -188,7 +196,7 @@ const mainColumnRight = document.createElement("div");
 mainColumnRight.classList.add("main_column-right")
 mainColumnRight.append(helpUp, playground);
 
-main.append(playButtons, playArea);
+main.append(playButtons, playArea, giveUp);
 playButtons.append(playPause, taskName, playTimer)
 playArea.append(mainColumnLeft, mainColumnRight)
 

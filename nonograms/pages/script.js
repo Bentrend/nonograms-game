@@ -358,7 +358,6 @@ for (let i = 0; i < arrCell.length; i++) {
 
 // делаем кнопку рестарт
 menuItemReplay.addEventListener ("click", () => {
-    console.log(audioClick.muted);
     for (let i = 0; i < arrCell.length; i++) {
         arrCell[i].classList.remove("cell_black", "cell-show");
         arrCellMini[i].classList.remove("cell-mini_black");
@@ -405,7 +404,11 @@ function searchCell (n, m) {
         }
     }
 }
-giveUp.addEventListener("click", (event) => {
+giveUp.addEventListener("click", () => {
+    for (let i = 0; i < arrCell.length; i++) {
+        arrCell[i].classList.remove("cell_black", "cell-show");
+        arrCellMini[i].classList.remove("cell-mini_black");
+    };
     nullAnswer();
     pausePress = true;
     countClick = 0;

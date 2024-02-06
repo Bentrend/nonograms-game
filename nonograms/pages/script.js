@@ -298,7 +298,7 @@ const secundomer = setInterval(() => {
         if (min >= 10 && sec < 10) {
             playTimer.textContent = `${min}:0${sec}`;
         }
-        if (min >= 10) {
+        if (min >= 10 && sec >= 10) {
             playTimer.textContent = `${min}:${sec}`;
         }
     }

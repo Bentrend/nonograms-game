@@ -399,10 +399,22 @@ function searchCell (n, m) {
            arrCell[k].classList.add("cell_black");
            arrCellMini[k].classList.add("cell-mini_black");
         }
+        else {
+            arrCell[k].classList.add("cell");
+           arrCellMini[k].classList.add("cell-mini");
+        }
     }
 }
 giveUp.addEventListener("click", (event) => {
-    menuItemReplay.click()
+    nullAnswer();
+    pausePress = true;
+    countClick = 0;
+    timerActive = false;
+    min = 0;
+    sec = 0;
+    playTimer.textContent = `00:00`;
+    playPause.classList.remove("play-pause_active");
+    titleLose.textContent = "";
     for (let i = 0; i < arrPlay.length; i++) {
         for (let j = 0; j < arrPlay[i].length; j++) {
             if (arrPlay[i][j]) {

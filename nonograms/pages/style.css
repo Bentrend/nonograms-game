@@ -248,6 +248,10 @@ h1 {
     }
 }
 @media (max-width: 550px) {
+
+    .wrap-item {
+        margin: 0 -115px;
+    }
     
     .header {
         font-size: 16px;

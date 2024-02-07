@@ -173,7 +173,7 @@ function creatArrHelpUp (arrPlay) {
                 count = 0;
             }
         }
-        arrHelpUp.push(arrColumn);
+        arrHelpUp.push(arrColumn.reverse());
     }
 }
 
@@ -199,7 +199,7 @@ function creatArrHelpLeft (arrPlay) {
                 count = 0;
             }
         }
-        arrHelpLeft.push(arrRow);
+        arrHelpLeft.push(arrRow.reverse());
     }
 }
 creatArrHelpLeft(arrPlay);
@@ -290,6 +290,19 @@ const modalWin = document.createElement("div");
 modalWin.classList.add("modal-win");
 
 main.append(modalWin);
+
+
+// создадим таблицу рекордов 
+let arrRecord = [];
+const tableRecord = document.createElement("div");
+tableRecord.classList.add("modal-Record");
+tableRecord.textContent = "Таблица рекордов:";
+main.append(tableRecord);
+
+
+
+
+
 // переключение темной-светлой темы
 menuItemTheme.addEventListener("click", () => {
     wrapper.classList.toggle("wrapper__light");
@@ -388,6 +401,17 @@ const secundomer = setInterval(() => {
 
 
 // вешаем слушатель на каждую ячейку для левого клика и правого клика
+function setTableRecord () {
+    console.log(arrRecord);
+    tableRecord.innerHTML = "";
+    tableRecord.innerHTML = "Таблица рекордов:"
+    for (let i = 0; i < arrRecord.length; i++) {
+        const record = document.createElement("div");
+        record.classList.add("record-item");
+        record.textContent = `${arrRecord[i]}`
+        tableRecord.append(record);
+    }
+}
 
 function listnersPlayground () {
     const arrCell = document.querySelectorAll('.cell');
@@ -420,9 +444,15 @@ for (let i = 0; i < arrCell.length; i++) {
             if (checkWin(arrPlay)) {
                 blur.classList.add("blur__show");
                 modalWin.textContent = `Поздравляю, Вы победили!!!!! Ваше время: ${playTimer.textContent}c`;
-                modalWin.classList.add("modal-win__show")
+                modalWin.classList.add("modal-win__show");
+                tableRecord.classList.add("modal-record__show")
                 timerActive = false;
                 audioWin.play();
+                if (arrRecord.length < 5) {
+                    const result = [`level: ${arrPlay.length}:${arrPlay.length}, ${taskName.textContent.toLowerCase()}`, `time: ${min}:${sec}c`]
+                    arrRecord.unshift(result);
+                }
+                setTableRecord();
             }
         }
     })
@@ -562,4 +592,5 @@ blur.addEventListener("click", () => {
     blur.classList.remove("blur__show");
     modalWin.classList.remove("modal-win__show");
     menuItemReplay.click();
-})
+    tableRecord.classList.remove("modal-record__show")
+});

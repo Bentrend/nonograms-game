@@ -57,7 +57,28 @@ h1 {
     color: #403F3D;
     z-index: 2222;
   }
-  .modal-win__show {
+ 
+  .modal-Record {
+    visibility: hidden;
+    position: fixed;
+    top: 30%;
+    left: 50%;
+    margin-right: -50%;
+    transform: translate(-50%, -50%);
+    display: none;
+    column-gap: 20px;
+    padding: 16px;
+    height: auto;
+    border-radius: 40px;
+    background: #E1D4C9;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 125%;
+    color: #403F3D;
+    z-index: 2232;
+  }
+  .modal-win__show, .modal-record__show {
     visibility: visible;
     display: block;
   }

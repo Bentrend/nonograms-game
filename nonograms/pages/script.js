@@ -29,7 +29,10 @@ playPause.innerHTML = "Pause";
 
 const taskName = document.createElement("div");
 taskName.classList.add("task-name");
-taskName.textContent = `Task: ${play[idTask].description}`;
+function setTaskName (idTask) {
+    taskName.textContent = `Task: ${play[idTask].description}`;
+}
+setTaskName(idTask);
 
 const playTimer = document.createElement("div");
 playTimer.classList.add("play-timer");
@@ -278,7 +281,7 @@ playButtons.append(playPause, taskName, playTimer)
 playArea.append(mainColumnLeft, mainColumnRight)
 
 
-
+// создадим модальное окно 
 
 // переключение темной-светлой темы
 menuItemTheme.addEventListener("click", () => {
@@ -541,6 +544,7 @@ for (let i = 0; i < arrLevel.length; i++) {
         fillPlayground();
         listnersPlayground();
         menuItemReplay.click(); // очистили что было нажато на поле
+        setTaskName(idTask);
     })
 
 

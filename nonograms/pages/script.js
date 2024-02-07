@@ -282,7 +282,14 @@ playArea.append(mainColumnLeft, mainColumnRight)
 
 
 // создадим модальное окно 
+const blur = document.createElement("div");
+blur.classList.add("blur");
+main.append(blur);
 
+const modalWin = document.createElement("div");
+modalWin.classList.add("modal-win");
+
+main.append(modalWin);
 // переключение темной-светлой темы
 menuItemTheme.addEventListener("click", () => {
     wrapper.classList.toggle("wrapper__light");
@@ -411,8 +418,10 @@ for (let i = 0; i < arrCell.length; i++) {
                 arrayAnswer[y][x] = 1;
             }
             if (checkWin(arrPlay)) {
+                blur.classList.add("blur__show");
+                modalWin.textContent = `Поздравляю, Вы победили!!!!! Ваше время: ${playTimer.textContent}c`;
+                modalWin.classList.add("modal-win__show")
                 timerActive = false;
-                window.alert("Вы победили, поздравляю!!!!");
                 audioWin.play();
             }
         }
@@ -546,6 +555,11 @@ for (let i = 0; i < arrLevel.length; i++) {
         menuItemReplay.click(); // очистили что было нажато на поле
         setTaskName(idTask);
     })
-
-
 }
+
+// добавим действие на блюр
+blur.addEventListener("click", () => {
+    blur.classList.remove("blur__show");
+    modalWin.classList.remove("modal-win__show");
+    menuItemReplay.click();
+})

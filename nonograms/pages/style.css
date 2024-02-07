@@ -19,7 +19,6 @@ h1 {
 
 
 .blur {
-    display: none;
     width: 100vw;
     visibility: hidden;
     position: fixed;
@@ -27,7 +26,7 @@ h1 {
     right: 0;
     top: 0;
     bottom: 0;
-    display: flex;
+    display: none;
     align-items: center;
     justify-content: center;
     z-index: 50;
@@ -35,26 +34,32 @@ h1 {
     background: rgba(64, 63, 61, 0.80);
     transition: visibility 0s;
   }
+
+  .blur__show {
+    display: block;
+  }
   .modal-win {
     visibility: hidden;
     position: fixed;
-    top: 50%;
     left: 50%;
     margin-right: -50%;
     transform: translate(-50%, -50%);
     display: none;
     column-gap: 20px;
     padding: 16px;
-    height: 504px;
+    height: 30px;
     border-radius: 40px;
     background: #E1D4C9;
-    font-family: Inter;
-    font-size: 16px;
+    font-size: 24px;
     font-style: normal;
     font-weight: 600;
     line-height: 125%;
     color: #403F3D;
     z-index: 2222;
+  }
+  .modal-win__show {
+    visibility: visible;
+    display: block;
   }
   /* Кнопка выпадающего списка */
  .level-button {

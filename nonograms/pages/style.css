@@ -31,11 +31,12 @@ h1 {
   .level-item {
     width: 100%;
     border-radius: 4px;
+    padding-left: 4px;
   }
 
   .level-item:hover {
     color: #4f4a45;
-    background-color: #cdab81;
+    background-color: bisque;
     transition: 0s;
   }
   /* Выпадающее содержимое (скрыто по умолчанию) */

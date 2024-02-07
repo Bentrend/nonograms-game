@@ -1,7 +1,12 @@
 import play from "../../nonograms/json/task.json" assert { type: "json" };
 // выбираем игровое задание из json файла (массив заданий)
-const idTask = 12;
-const arrPlay = play[idTask].task;
+let idTask = 2;
+let arrPlay = [];
+function createPlayArr (idTask) {
+    arrPlay = play[idTask].task;
+};
+createPlayArr(idTask);
+
 const body = document.querySelector("body");
 body.classList.add("body");
 const wrapper = document.createElement("div");
@@ -68,9 +73,6 @@ menuItemSelect.innerHTML = "Level";
 const menu = document.createElement("div");
 menu.classList.add("menu");
 
-// const menuItemSelect = document.createElement("div")
-// menuItemSelect.classList.add("menu_item", "level-button")
-// menuItemSelect.innerHTML = "Level";
 menu.append(menuItemSelect);
 
 const wrapItem = document.createElement("div");
@@ -91,18 +93,11 @@ for (let i = 0; i < 3; i++) {
         if (play[j].level == `${arr[i]}`) {
             const menuItemSelect = document.createElement("div");
             menuItemSelect.classList.add("level-item");
-            menuItemSelect.innerHTML = `* ${play[j].description}`;
+            menuItemSelect.innerHTML = `${play[j].description}`;
             menuItem.append(menuItemSelect);
         }
     }
 }
-
-
-
-
-
-
-
 
 
 
@@ -158,43 +153,54 @@ header.append(headerTitle, navMenu, headerButtons);
 // создаем массив подсказок сверху
 let arrHelpUp = [];
 
-for (let i = 0; i < arrPlay[0].length; i++) {
-    let arrColumn = [];
-    let count = 0;
-    for (let j = 0; j < arrPlay.length; j++) {
-
-        if (arrPlay[j][i] === 1) {
-            count++
-        }
-        if (arrPlay[j][i] === 0 || j === arrPlay.length - 1) {
-            if (count) {
-                arrColumn.push(count);
+function creatArrHelpUp (arrPlay) {
+    arrHelpUp = [];
+    for (let i = 0; i < arrPlay[0].length; i++) {
+        let arrColumn = [];
+        let count = 0;
+        for (let j = 0; j < arrPlay.length; j++) {
+    
+            if (arrPlay[j][i] === 1) {
+                count++
             }
-            count = 0;
+            if (arrPlay[j][i] === 0 || j === arrPlay.length - 1) {
+                if (count) {
+                    arrColumn.push(count);
+                }
+                count = 0;
+            }
         }
+        arrHelpUp.push(arrColumn);
     }
-    arrHelpUp.push(arrColumn);
 }
+
+creatArrHelpUp(arrPlay);
 
 //создаем массив подсказок слева
 
 let arrHelpLeft = [];
-for (let i = 0; i < arrPlay.length; i++) {
-    let arrRow = [];
-    let count = 0;
-    for (let j = 0; j < arrPlay[i].length; j ++) {
-        if (arrPlay[i][j]) {
-            count++
+
+function creatArrHelpLeft (arrPlay) {
+    arrHelpLeft = [];
+    for (let i = 0; i < arrPlay.length; i++) {
+        let arrRow = [];
+        let count = 0;
+        for (let j = 0; j < arrPlay[i].length; j ++) {
+            if (arrPlay[i][j]) {
+                count++
+            }
+           if (!arrPlay[i][j] || j === arrPlay[i].length - 1) {
+                if(count) {
+                    arrRow.push(count)
+                };
+                count = 0;
+            }
         }
-       if (!arrPlay[i][j] || j === arrPlay[i].length - 1) {
-            if(count) {
-                arrRow.push(count)
-            };
-            count = 0;
-        }
+        arrHelpLeft.push(arrRow);
     }
-    arrHelpLeft.push(arrRow);
 }
+creatArrHelpLeft(arrPlay);
+
 
 
 // создаем игровое поле
@@ -203,45 +209,56 @@ helpUp.classList.add("help-up");
 
 // заполняем верхние подсказки
 
-for (let i = 0; i < arrPlay[0].length; i++) {
-    const column = document.createElement("div");
-    column.classList.add(`column`);
-    helpUp.append(column);
-    for (let j = 0; j < 5; j++) {
-        const cell = document.createElement("div");
-        if (!arrHelpUp[i][j]) {
-            cell.innerHTML = ``;
+function fillHelpUp (arrPlay) {
+    helpUp.innerHTML = "";
+    for (let i = 0; i < arrPlay[0].length; i++) {
+        const column = document.createElement("div");
+        column.classList.add(`column`);
+        helpUp.append(column);
+        for (let j = 0; j < 5; j++) {
+            const cell = document.createElement("div");
+            if (!arrHelpUp[i][j]) {
+                cell.innerHTML = ``;
+            }
+            else {
+                cell.innerHTML = `${arrHelpUp[i][j]}`;
+            }
+            
+            cell.classList.add("cell-help");
+            column.prepend(cell);
         }
-        else {
-            cell.innerHTML = `${arrHelpUp[i][j]}`;
-        }
-        
-        cell.classList.add("cell-help");
-        column.prepend(cell);
     }
 }
+fillHelpUp(arrPlay);
+
 
 const helpLeft = document.createElement("div");
 helpLeft.classList.add("help-left");
 
 // заполняем левые подсказки
 
-for (let i = 0; i < arrPlay.length; i++) {
-    const row = document.createElement("div");
-    row.classList.add(`row`);
-    helpLeft.append(row);
-    for (let j = 0; j < 5; j++) {
-        const cell = document.createElement("div");
-        if (arrHelpLeft[i][j]) {
-            cell.innerHTML = `${arrHelpLeft[i][j]}`;
+function fillHelpLeft (arrPlay) {
+    helpLeft.innerHTML = "";
+    for (let i = 0; i < arrPlay.length; i++) {
+        const row = document.createElement("div");
+        row.classList.add(`row`);
+        helpLeft.append(row);
+        for (let j = 0; j < 5; j++) {
+            const cell = document.createElement("div");
+            if (arrHelpLeft[i][j]) {
+                cell.innerHTML = `${arrHelpLeft[i][j]}`;
+            }
+            else {
+                cell.innerHTML = ``;
+            }
+            cell.classList.add("cell-help");
+            row.prepend(cell);
         }
-        else {
-            cell.innerHTML = ``;
-        }
-        cell.classList.add("cell-help");
-        row.prepend(cell);
     }
 }
+fillHelpLeft(arrPlay);
+
+
 const playground = document.createElement("div");
 playground.classList.add("playground");
 
@@ -277,31 +294,39 @@ menuItemTheme.addEventListener("click", () => {
 
 
 //заполняем игровое поле
-for (let i = 0; i < arrPlay.length; i++) {
-    const row = document.createElement("div");
-    row.classList.add(`row`);
-    const rowMini = document.createElement("div");
-    rowMini.classList.add("row-mini");
-    playground.append(row);
-    miniature.append(rowMini);
-    for (let j = 0; j < arrPlay[i].length; j++) {
-        const cell = document.createElement("div");
-        const cellMini = document.createElement("div");
-        cellMini.classList.add("cell-mini");
-        cell.textContent = "X";
-        cell.classList.add("cell");
-        row.append(cell);
-        rowMini.append(cellMini);
-        cell.dataset.y = `${i}`;
-        cell.dataset.x = `${j}`;
-        cellMini.dataset.y = `${i}`;
-        cellMini.dataset.x = `${j}`;
+function fillPlayground () {
+    playground.innerHTML = "";
+    miniature.innerHTML = "";
+    for (let i = 0; i < arrPlay.length; i++) {
+        const row = document.createElement("div");
+        row.classList.add(`row`);
+        const rowMini = document.createElement("div");
+        rowMini.classList.add("row-mini");
+        
+        playground.append(row);
+        
+        miniature.append(rowMini);
+        for (let j = 0; j < arrPlay[i].length; j++) {
+            const cell = document.createElement("div");
+            const cellMini = document.createElement("div");
+            cellMini.classList.add("cell-mini");
+            cell.textContent = "X";
+            cell.classList.add("cell");
+            row.append(cell);
+            rowMini.append(cellMini);
+            cell.dataset.y = `${i}`;
+            cell.dataset.x = `${j}`;
+            cellMini.dataset.y = `${i}`;
+            cellMini.dataset.x = `${j}`;
+        }
     }
 }
+fillPlayground();
 // создаем копию массива задания
-const arrayAnswer = arrPlay.map((element) => element.map((element) => element));
+let arrayAnswer = []; 
 // заполняем массив нолями
 function nullAnswer () {
+    arrayAnswer = arrPlay.map((element) => element.map((element) => element));
     for (let i = 0; i < arrayAnswer.length; i++) {
         arrayAnswer[i].fill(0);
     }
@@ -309,7 +334,7 @@ function nullAnswer () {
 nullAnswer()
 
 // пишем функцию проверки победы игрока
-function checkWin () {
+function checkWin (arrPlay) {
     for (let i = 0; i < arrayAnswer.length; i++) {
         for (let j = 0; j < arrayAnswer[i].length; j++) {
             if (arrayAnswer[i][j] != arrPlay[i][j]) {
@@ -353,8 +378,10 @@ const secundomer = setInterval(() => {
 
 
 // вешаем слушатель на каждую ячейку для левого клика и правого клика
-const arrCell = document.querySelectorAll('.cell');
-const arrCellMini = document.querySelectorAll('.cell-mini');
+
+function listnersPlayground () {
+    const arrCell = document.querySelectorAll('.cell');
+    const arrCellMini = document.querySelectorAll('.cell-mini');
 
 for (let i = 0; i < arrCell.length; i++) {
     arrCell[i].addEventListener("click", (event) => {
@@ -380,7 +407,7 @@ for (let i = 0; i < arrCell.length; i++) {
             else {
                 arrayAnswer[y][x] = 1;
             }
-            if (checkWin()) {
+            if (checkWin(arrPlay)) {
                 timerActive = false;
                 window.alert("Вы победили, поздравляю!!!!");
                 audioWin.play();
@@ -398,11 +425,17 @@ for (let i = 0; i < arrCell.length; i++) {
         }
     })
 }
+}
+listnersPlayground();
+
+
 
 
 
 // делаем кнопку рестарт
 menuItemReplay.addEventListener ("click", () => {
+    const arrCell = document.querySelectorAll('.cell');
+    const arrCellMini = document.querySelectorAll('.cell-mini');
     for (let i = 0; i < arrCell.length; i++) {
         arrCell[i].classList.remove("cell_black", "cell-show");
         arrCellMini[i].classList.remove("cell-mini_black");
@@ -438,6 +471,8 @@ playPause.addEventListener("click", () =>{
 // делаем кнопку сдаться 
 // функция поиска нужной клетки на странице
 function searchCell (n, m) {
+    const arrCell = document.querySelectorAll('.cell');
+    const arrCellMini = document.querySelectorAll('.cell-mini');
     for (let k = 0; k < arrCell.length; k ++) {
         if (arrCell[k].dataset.x == m && arrCell[k].dataset.y == n) {
            arrCell[k].classList.add("cell_black");
@@ -450,6 +485,8 @@ function searchCell (n, m) {
     }
 }
 giveUp.addEventListener("click", () => {
+    const arrCell = document.querySelectorAll('.cell');
+    const arrCellMini = document.querySelectorAll('.cell-mini');
     for (let i = 0; i < arrCell.length; i++) {
         arrCell[i].classList.remove("cell_black", "cell-show");
         arrCellMini[i].classList.remove("cell-mini_black");
@@ -474,3 +511,37 @@ giveUp.addEventListener("click", () => {
     audioLose.play();
 })
 
+// делаем кнопку переключения задания
+
+const arrLevel = document.querySelectorAll(".level-item");
+
+// функция поиска индекса по значению поля
+
+function selectTask (text) {
+    for (let i = 0; i < play.length; i++) {
+        if (play[i].description == text) {
+            
+            idTask = i;
+            arrPlay = play[i].task;
+        }
+    }
+    console.log(arrPlay[0]);
+}
+
+
+
+for (let i = 0; i < arrLevel.length; i++) {
+    arrLevel[i].addEventListener("click", (event) => {
+        selectTask(event.currentTarget.textContent); // выбрали задание и сменили его
+        nullAnswer();                                 // обнулили массив ответов
+        creatArrHelpUp(arrPlay);
+        creatArrHelpLeft(arrPlay);
+        fillHelpUp(arrPlay);
+        fillHelpLeft(arrPlay);
+        fillPlayground();
+        listnersPlayground();
+        menuItemReplay.click(); // очистили что было нажато на поле
+    })
+
+
+}

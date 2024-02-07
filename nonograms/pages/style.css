@@ -28,11 +28,16 @@ h1 {
     margin: 0; /* Важно для вертикального выравнивания на мобильных телефонах */
   }
   
-  /* Добавить красный цвет фона для ссылок на навигационную панель при наведении курсора */
- .menu:hover .dropbtn {
-    background-color: red;
+  .level-item {
+    width: 100%;
+    border-radius: 4px;
   }
-  
+
+  .level-item:hover {
+    color: #4f4a45;
+    background-color: #cdab81;
+    transition: 0s;
+  }
   /* Выпадающее содержимое (скрыто по умолчанию) */
   .wrap-item {
     display: none;
@@ -49,17 +54,19 @@ h1 {
     padding: 8px 16px;
     display: block;
     border-radius: 8px;
+    
   }
   
   /* Добавить серый цвет фона для выпадающих ссылок при наведении курсора */
  .menu_item-select:hover {
     cursor: pointer;
     background-color: black;
+    transition: 0s;
   }
   
   /* Показать выпадающее меню при наведении курсора */
   .menu:hover .wrap-item {
-    display: block;
+    display: flex;
   }
 
 .body {

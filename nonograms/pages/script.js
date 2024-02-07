@@ -1,6 +1,6 @@
 import play from "../../nonograms/json/task.json" assert { type: "json" };
 // выбираем игровое задание из json файла (массив заданий)
-const idTask = 2;
+const idTask = 12;
 const arrPlay = play[idTask].task;
 const body = document.querySelector("body");
 body.classList.add("body");
@@ -80,14 +80,26 @@ menu.append(wrapItem);
 
 
 
-const arr = ["5:5", "10:10", "15:15", "Random"];
+const arr = ["5:5", "10:10", "15:15"];
 
-for (let i = 0; i < 4; i++) {
+for (let i = 0; i < 3; i++) {
     const menuItem = document.createElement("div");
     menuItem.classList.add("menu_item-select");
-    menuItem.innerHTML = `Level: ${arr[i]}`
+    menuItem.innerHTML = `Level: ${arr[i]}`;
     wrapItem.append(menuItem);
+    for (let j = 0; j < play.length; j++) {
+        if (play[j].level == `${arr[i]}`) {
+            const menuItemSelect = document.createElement("div");
+            menuItemSelect.classList.add("level-item");
+            menuItemSelect.innerHTML = `* ${play[j].description}`;
+            menuItem.append(menuItemSelect);
+        }
+    }
 }
+
+
+
+
 
 
 

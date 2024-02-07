@@ -57,9 +57,42 @@ navMenu.classList.add("navMenu")
 const headerMenu = document.createElement("ul");
 headerMenu.classList.add("header_menu")
 
+
+// создаем всплывающее меню выбора уровня игры**************************
+
 const menuItemSelect = document.createElement("li");
 menuItemSelect.classList.add("menu_item", "select");
 menuItemSelect.innerHTML = "Level";
+
+
+const menu = document.createElement("div");
+menu.classList.add("menu");
+
+// const menuItemSelect = document.createElement("div")
+// menuItemSelect.classList.add("menu_item", "level-button")
+// menuItemSelect.innerHTML = "Level";
+menu.append(menuItemSelect);
+
+const wrapItem = document.createElement("div");
+wrapItem.classList.add("wrap-item");
+menu.append(wrapItem);
+
+
+
+
+const arr = ["5:5", "10:10", "15:15", "Random"];
+
+for (let i = 0; i < 4; i++) {
+    const menuItem = document.createElement("div");
+    menuItem.classList.add("menu_item-select");
+    menuItem.innerHTML = `Level: ${arr[i]}`
+    wrapItem.append(menuItem);
+}
+
+
+
+
+
 
 const menuItemReplay = document.createElement("li");
 menuItemReplay.classList.add("menu_item", "replay");
@@ -105,7 +138,7 @@ headerButtonsMute.addEventListener("click", (ev) => {
     ev.currentTarget.classList.toggle("header_buttons__up");
 })
 
-headerMenu.append(menuItemSelect, menuItemReplay, menuItemSave, menuItemTheme);
+headerMenu.append(menu, menuItemReplay, menuItemSave, menuItemTheme);
 navMenu.append(headerMenu);
 header.append(headerTitle, navMenu, headerButtons);
 

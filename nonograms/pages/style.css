@@ -287,9 +287,13 @@ h1 {
 .cell:hover {
     cursor: pointer;
 }
+.cell__light {
+    background-color: beige;
+}
 .cell_black {
     background-color: #4f4a45;
 }
+
 .give-up-button, .random-button {
     margin: 20px auto 0;
     font-size: 24px;

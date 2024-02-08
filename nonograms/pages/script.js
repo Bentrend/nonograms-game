@@ -310,6 +310,14 @@ main.append(tableRecord);
 
 // переключение темной-светлой темы
 menuItemTheme.addEventListener("click", () => {
+    const arrCell = document.querySelectorAll('.cell');
+    const arrCellHelp = document.querySelectorAll(".cell-help");
+    for (let i = 0; i < arrCellHelp.length; i++) {
+        arrCellHelp[i].classList.toggle("cell__light")
+    }
+    for (let i = 0; i < arrCell.length; i++) {
+        arrCell[i].classList.toggle("cell__light")
+    }
     wrapper.classList.toggle("wrapper__light");
     body.classList.toggle("body__light");
     if(menuItemTheme.innerHTML === "Dark") {

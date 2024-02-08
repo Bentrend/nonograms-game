@@ -454,7 +454,7 @@ for (let i = 0; i < arrCell.length; i++) {
                 timerActive = false;
                 audioWin.play();
                 if (arrRecord.length < 5) {
-                    const result = [`level: ${arrPlay.length}:${arrPlay.length}, ${taskName.textContent.toLowerCase()}`, `time: ${min}:${sec}c`]
+                    const result = [`level: ${arrPlay.length}:${arrPlay.length}, ${taskName.textContent.toLowerCase()}`, `time: ${playTimer.textContent}c`]
                     arrRecord.unshift(result);
                 }
                 setTableRecord();

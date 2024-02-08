@@ -430,6 +430,7 @@ for (let i = 0; i < arrCell.length; i++) {
                 timerActive = true;
             }
             audioClick.play();
+            event.target.classList.remove("cell-show");
             event.currentTarget.classList.toggle("cell_black");
             const x = event.currentTarget.dataset.x;
             const y = event.currentTarget.dataset.y;
@@ -468,7 +469,14 @@ for (let i = 0; i < arrCell.length; i++) {
             if (countClick === 1) {
                 timerActive = true;
             }
+            for (let i = 0; i < arrCellMini.length; i++) {
+                if (arrCellMini[i].dataset.x === event.currentTarget.dataset.x && arrCellMini[i].dataset.y === event.currentTarget.dataset.y) {
+                    arrCellMini[i].classList.remove("cell-mini_black");
+                }
+            }
+            event.currentTarget.classList.remove("cell_black");
             event.target.classList.toggle("cell-show");
+            audioClick.play();
         }
     })
 }

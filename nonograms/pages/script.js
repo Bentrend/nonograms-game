@@ -1,6 +1,7 @@
 import play from "../../nonograms/json/task.json" assert { type: "json" };
 // выбираем игровое задание из json файла (массив заданий)
 let idTask = 2;
+let dark = false;
 let arrPlay = [];
 function createPlayArr (idTask) {
     arrPlay = play[idTask].task;
@@ -233,6 +234,9 @@ function fillHelpUp (arrPlay) {
             }
             
             cell.classList.add("cell-help");
+            if (dark) {
+                cell.classList.add("cell__light");
+            }
             column.prepend(cell);
         }
     }
@@ -258,6 +262,9 @@ function fillHelpLeft (arrPlay) {
             }
             else {
                 cell.innerHTML = ``;
+            }
+            if (dark) {
+                cell.classList.add("cell__light");
             }
             cell.classList.add("cell-help");
             row.prepend(cell);
@@ -310,6 +317,12 @@ main.append(tableRecord);
 
 // переключение темной-светлой темы
 menuItemTheme.addEventListener("click", () => {
+    if (dark) {
+        dark = false;
+    }
+    else {
+        dark = true;
+    }
     const arrCell = document.querySelectorAll('.cell');
     const arrCellHelp = document.querySelectorAll(".cell-help");
     for (let i = 0; i < arrCellHelp.length; i++) {
@@ -347,6 +360,9 @@ function fillPlayground () {
             const cellMini = document.createElement("div");
             cellMini.classList.add("cell-mini");
             cell.textContent = "X";
+            if (dark) {
+                cell.classList.add("cell__light");
+            }
             cell.classList.add("cell");
             row.append(cell);
             rowMini.append(cellMini);

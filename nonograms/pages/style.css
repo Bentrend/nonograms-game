@@ -60,7 +60,7 @@ h1 {
   .modal-Record {
     visibility: hidden;
     position: fixed;
-    top: 30%;
+    margin-top: 170px;
     left: 50%;
     margin-right: -50%;
     transform: translate(-50%, -50%);

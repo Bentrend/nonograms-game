@@ -44,6 +44,11 @@ const giveUp = document.createElement("div");
 giveUp.classList.add("give-up-button");
 giveUp.textContent = "give up";
 
+// кнопка рандомная игра
+const randomButton = document.createElement("div");
+randomButton.classList.add("random-button");
+randomButton.textContent = "Random game";
+
 // подпись вы проиграли
 const titleLose = document.createElement("div");
 titleLose.classList.add("title-lose");
@@ -276,7 +281,7 @@ const mainColumnRight = document.createElement("div");
 mainColumnRight.classList.add("main_column-right")
 mainColumnRight.append(helpUp, playground);
 
-main.append(playButtons, playArea, giveUp, titleLose);
+main.append(playButtons, playArea, randomButton, giveUp, titleLose);
 playButtons.append(playPause, taskName, playTimer)
 playArea.append(mainColumnLeft, mainColumnRight)
 
@@ -567,10 +572,15 @@ function selectTask (text) {
             arrPlay = play[i].task;
         }
     }
-    console.log(arrPlay[0]);
 }
 
-
+function selectRandomTask () {
+    let rand = Math.random() * (14 + 1);
+    
+            idTask = Math.round(rand);
+            console.log(idTask);
+            arrPlay = play[idTask].task
+}
 
 for (let i = 0; i < arrLevel.length; i++) {
     arrLevel[i].addEventListener("click", (event) => {
@@ -594,3 +604,16 @@ blur.addEventListener("click", () => {
     menuItemReplay.click();
     tableRecord.classList.remove("modal-record__show")
 });
+// добавим действие на рандомную игру
+randomButton.addEventListener("click", (event) => {
+    selectRandomTask() // выбрали задание и сменили его
+    nullAnswer();                                 // обнулили массив ответов
+    creatArrHelpUp(arrPlay);
+    creatArrHelpLeft(arrPlay);
+    fillHelpUp(arrPlay);
+    fillHelpLeft(arrPlay);
+    fillPlayground();
+    listnersPlayground();
+    menuItemReplay.click(); // очистили что было нажато на поле
+    setTaskName(idTask);
+})

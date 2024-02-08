@@ -46,8 +46,7 @@ h1 {
     transform: translate(-50%, -50%);
     display: none;
     column-gap: 20px;
-    padding: 16px;
-    height: 30px;
+    padding: 30px;
     border-radius: 40px;
     background: #E1D4C9;
     font-size: 24px;
@@ -198,7 +197,7 @@ h1 {
     align-items: center;
     font-size: 24px;
 }
-.play-reset, .play-timer, .play-pause, .give-up-button {
+.play-reset, .play-timer, .play-pause, .give-up-button, .random-button {
     border: solid 1px;
     border-radius: 7px;
     width: 100px;
@@ -209,7 +208,7 @@ h1 {
     background-color: #4f4a45;
     color: bisque;
 }
-.play-reset:hover, .play-pause:hover, .give-up-button:hover {
+.play-reset:hover, .play-pause:hover, .give-up-button:hover, .random-button:hover {
     cursor: pointer;
     background-color: #4f4a45;
     color: bisque;
@@ -291,10 +290,10 @@ h1 {
 .cell_black {
     background-color: #4f4a45;
 }
-.give-up-button {
+.give-up-button, .random-button {
     margin: 20px auto 0;
     font-size: 24px;
-    width: 120px;
+    width: 165px;
     height: 35px;
 }
 .title-lose {

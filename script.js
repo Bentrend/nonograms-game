@@ -1,18 +1,29 @@
-// Пытаемся сделать совместимый импорт JSON или fetch
+// Загружаем task.json через классический fetch с .then() во избежание проблем с top-level await в некоторых окружениях
 let play = [];
-try {
-    const response = await fetch("./json/task.json");
-    play = await response.json();
-} catch (err) {
-    console.error("Failed to load task.json", err);
-}
+await fetch("./json/task.json")
+    .then(response => response.json())
+    .then(data => {
+        play = data;
+        initGame();
+    })
+    .catch(err => {
+        console.error("Failed to load task.json", err);
+        // fallback на минимальные данные или пустой массив
+        play = [];
+        initGame();
+    });
 
+function initGame() {
 // выбираем игровое задание из json файла (массив заданий)
 let idTask = 2;
 let dark = false;
 let arrPlay = [];
 function createPlayArr (idTask) {
-    arrPlay = play[idTask].task;
+    if (play && play[idTask]) {
+        arrPlay = play[idTask].task;
+    } else {
+        arrPlay = [[0,1],[1,0]];
+    }
 };
 createPlayArr(idTask);
 

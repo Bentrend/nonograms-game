@@ -165,11 +165,20 @@ headerButtonsMute.style.backgroundImage
 const audioClick = new Audio("./assets/sound/click.mp3");
 const audioWin = new Audio("./assets/sound/win.mp3");
 const audioLose = new Audio("./assets/sound/lose.mp3");
-let muted = true
+audioClick.preload = "auto";
+let muted = false;
 let clickSoundTimeout;
-audioClick.muted = true;
-audioWin.muted = true;
-audioLose.muted = true;
+
+function setMuted(value) {
+    muted = value;
+    audioClick.muted = muted;
+    audioWin.muted = muted;
+    audioLose.muted = muted;
+    headerButtonsMute.classList.toggle("header_buttons__up", !muted);
+}
+
+setMuted(muted);
+
 function playClickSound() {
     window.clearTimeout(clickSoundTimeout);
     audioClick.pause();
@@ -181,20 +190,8 @@ function playClickSound() {
     }, 100);
 }
 
-headerButtonsMute.addEventListener("click", (ev) => {
-    if (muted) {
-        muted = false;
-        audioClick.muted = false;
-        audioWin.muted = false;
-        audioLose.muted = false;
-    }
-    else {
-        muted = true;
-        audioClick.muted = true;
-        audioWin.muted = true;
-        audioLose.muted = true;
-    }
-    ev.currentTarget.classList.toggle("header_buttons__up");
+headerButtonsMute.addEventListener("click", () => {
+    setMuted(!muted);
 })
 
 headerMenu.append(menu, menuItemReplay, menuItemSave, menuItemTheme);
@@ -601,7 +598,7 @@ function loadSavedGame() {
             timerActive = data.timerActive;
             pausePress = data.pausePress;
             dark = data.dark;
-            muted = data.muted;
+            setMuted(data.muted === true);
             playTimer.textContent = data.playTimerText || "00:00";
 
             if (dark) {

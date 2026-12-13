@@ -146,6 +146,10 @@ body {
     font-family: cursive;
 }
 @media (max-width: 768px) {
+    body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
     .cell-help, .play-timer, .task-name, .header_title, .menu_item, .level-item, .menu_item-select, .play-pause, .play-reset, .give-up-button, .random-button, .modal-win, .modal-Record {
         font-style: normal !important;
     }

@@ -67,9 +67,26 @@ const titleLose = document.createElement("div");
 titleLose.classList.add("title-lose");
 
 
-const footer = document.createElement("footer");
-footer.classList.add("footer");
-wrapper.append(header, main, footer);
+// Удаляем старый вызов bestTimeDisplay вверху и перенесем в правильное место перед main.append
+const bestTimeDisplay = document.createElement("div");
+bestTimeDisplay.classList.add("best-time-display");
+bestTimeDisplay.style.textAlign = "center";
+bestTimeDisplay.style.marginTop = "15px";
+bestTimeDisplay.style.fontSize = "20px";
+
+function getBestTimeKey(taskId) {
+    return `nonogram_best_time_${taskId}`;
+}
+
+function updateBestTimeDisplay() {
+    const best = localStorage.getItem(getBestTimeKey(idTask));
+    if (best) {
+        bestTimeDisplay.textContent = `Best time: ${best}`;
+    } else {
+        bestTimeDisplay.textContent = `Best time: —`;
+    }
+}
+updateBestTimeDisplay();
 
 // создадим заголовок в header******************************************
 const headerTitle = document.createElement("h1");
@@ -300,7 +317,7 @@ const mainColumnRight = document.createElement("div");
 mainColumnRight.classList.add("main_column-right")
 mainColumnRight.append(helpUp, playground);
 
-main.append(playButtons, playArea, randomButton, giveUp, titleLose);
+main.append(playButtons, playArea, randomButton, giveUp, titleLose, bestTimeDisplay);
 playButtons.append(playPause, taskName, playTimer)
 playArea.append(mainColumnLeft, mainColumnRight)
 
@@ -483,6 +500,7 @@ for (let i = 0; i < arrCell.length; i++) {
             else {
                 arrayAnswer[y][x] = 1;
             }
+// Обработка победы и обновление рекордов
             if (checkWin(arrPlay)) {
                 blur.classList.add("blur__show");
                 modalWin.textContent = `Поздравляю, Вы победили!!!!! Ваше время: ${playTimer.textContent}c`;
@@ -490,6 +508,16 @@ for (let i = 0; i < arrCell.length; i++) {
                 tableRecord.classList.add("modal-record__show")
                 timerActive = false;
                 audioWin.play();
+                
+                // Сохранение рекорда уровня
+                const currentBest = localStorage.getItem(getBestTimeKey(idTask));
+                const currentTimeStr = playTimer.textContent;
+                // Сравнение времени (формат mm:ss)
+                if (!currentBest || currentTimeStr < currentBest) {
+                    localStorage.setItem(getBestTimeKey(idTask), currentTimeStr);
+                    updateBestTimeDisplay();
+                }
+
                 if (arrRecord.length < 5) {
                     const result = [`level: ${arrPlay.length}:${arrPlay.length}, ${taskName.textContent.toLowerCase()}`, `time: ${playTimer.textContent}c`]
                     arrRecord.unshift(result);
@@ -523,7 +551,91 @@ listnersPlayground();
 
 
 
-// делаем кнопку рестарт
+// 2. Починка кнопки Save и логики сохранения/загрузки
+menuItemSave.addEventListener("click", () => {
+    const gameState = {
+        idTask,
+        arrayAnswer,
+        sec,
+        min,
+        countClick,
+        timerActive,
+        pausePress,
+        dark,
+        muted,
+        playTimerText: playTimer.textContent
+    };
+    localStorage.setItem("nonogram_saved_game", JSON.stringify(gameState));
+    menuItemSave.textContent = "Saved!";
+    setTimeout(() => {
+        menuItemSave.textContent = "Save";
+    }, 1500);
+});
+
+// Проверка и восстановление сохраненной игры при загрузке
+function loadSavedGame() {
+    const saved = localStorage.getItem("nonogram_saved_game");
+    if (saved) {
+        try {
+            const data = JSON.parse(saved);
+            idTask = data.idTask;
+            createPlayArr(idTask);
+            arrayAnswer = data.arrayAnswer;
+            sec = data.sec;
+            min = data.min;
+            countClick = data.countClick;
+            timerActive = data.timerActive;
+            pausePress = data.pausePress;
+            dark = data.dark;
+            muted = data.muted;
+            playTimer.textContent = data.playTimerText || "00:00";
+
+            if (dark) {
+                body.classList.add("body__light");
+                wrapper.classList.add("wrapper__light");
+                menuItemTheme.innerHTML = "Light";
+            }
+
+            setTaskName(idTask);
+            creatArrHelpUp(arrPlay);
+            creatArrHelpLeft(arrPlay);
+            fillHelpUp(arrPlay);
+            fillHelpLeft(arrPlay);
+            fillPlayground();
+
+            // Восстановление закрашенных и крестиков на поле и в миниатюре
+            const arrCell = document.querySelectorAll('.cell');
+            const arrCellMini = document.querySelectorAll('.cell-mini');
+            for (let y = 0; y < arrayAnswer.length; y++) {
+                for (let x = 0; x < arrayAnswer[y].length; x++) {
+                    if (arrayAnswer[y][x] === 1) {
+                        for (let k = 0; k < arrCell.length; k++) {
+                            if (arrCell[k].dataset.x == x && arrCell[k].dataset.y == y) {
+                                arrCell[k].classList.add("cell_black");
+                            }
+                        }
+                        for (let k = 0; k < arrCellMini.length; k++) {
+                            if (arrCellMini[k].dataset.x == x && arrCellMini[k].dataset.y == y) {
+                                arrCellMini[k].classList.add("cell-mini_black");
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (pausePress) {
+                playPause.classList.add("play-pause_active");
+            }
+
+            listnersPlayground();
+            updateBestTimeDisplay();
+        } catch (e) {
+            console.error("Failed to load saved game", e);
+        }
+    }
+}
+
+loadSavedGame();
 menuItemReplay.addEventListener ("click", () => {
     const arrCell = document.querySelectorAll('.cell');
     const arrCellMini = document.querySelectorAll('.cell-mini');
@@ -638,6 +750,7 @@ for (let i = 0; i < arrLevel.length; i++) {
         listnersPlayground();
         menuItemReplay.click(); // очистили что было нажато на поле
         setTaskName(idTask);
+        updateBestTimeDisplay();
     })
 }
 
@@ -660,4 +773,5 @@ randomButton.addEventListener("click", (event) => {
     listnersPlayground();
     menuItemReplay.click(); // очистили что было нажато на поле
     setTaskName(idTask);
+    updateBestTimeDisplay();
 })

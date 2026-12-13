@@ -73,7 +73,7 @@ titleLose.classList.add("title-lose");
 const bestTimeDisplay = document.createElement("div");
 bestTimeDisplay.classList.add("best-time-display");
 bestTimeDisplay.style.textAlign = "center";
-bestTimeDisplay.style.marginTop = "15px";
+bestTimeDisplay.style.marginTop = "35px";
 bestTimeDisplay.style.fontSize = "20px";
 
 function getBestTimeKey(taskId) {
@@ -166,9 +166,21 @@ const audioClick = new Audio("./assets/sound/click.mp3");
 const audioWin = new Audio("./assets/sound/win.mp3");
 const audioLose = new Audio("./assets/sound/lose.mp3");
 let muted = true
+let clickSoundTimeout;
 audioClick.muted = true;
 audioWin.muted = true;
 audioLose.muted = true;
+function playClickSound() {
+    window.clearTimeout(clickSoundTimeout);
+    audioClick.pause();
+    audioClick.currentTime = 0;
+    audioClick.play();
+    clickSoundTimeout = window.setTimeout(() => {
+        audioClick.pause();
+        audioClick.currentTime = 0;
+    }, 100);
+}
+
 headerButtonsMute.addEventListener("click", (ev) => {
     if (muted) {
         muted = false;
@@ -308,7 +320,7 @@ fillHelpLeft(arrPlay);
 const playground = document.createElement("div");
 playground.classList.add("playground");
 
-const miniature = document.createElement("dic");
+const miniature = document.createElement("div");
 miniature.classList.add("miniature");
 
 const mainColumnLeft = document.createElement("div");
@@ -342,7 +354,7 @@ tableRecord.classList.add("modal-Record");
 tableRecord.textContent = "Таблица рекордов:";
 main.append(tableRecord);
 
-
+wrapper.append(header, main);
 
 
 
@@ -484,7 +496,7 @@ for (let i = 0; i < arrCell.length; i++) {
             if (countClick === 1) {
                 timerActive = true;
             }
-            audioClick.play();
+            playClickSound();
             event.target.classList.remove("cell-show");
             event.currentTarget.classList.toggle("cell_black");
             const x = event.currentTarget.dataset.x;
@@ -542,7 +554,7 @@ for (let i = 0; i < arrCell.length; i++) {
             }
             event.currentTarget.classList.remove("cell_black");
             event.target.classList.toggle("cell-show");
-            audioClick.play();
+            playClickSound();
         }
     })
 }

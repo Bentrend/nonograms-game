@@ -1,14 +1,10 @@
 // Пытаемся сделать совместимый импорт JSON или fetch
 let play = [];
 try {
-    play = await import("./json/task.json", { assert: { type: "json" } }).then(m => m.default);
-} catch (e) {
-    try {
-        const response = await fetch("./json/task.json");
-        play = await response.json();
-    } catch (err) {
-        console.error("Failed to load task.json", err);
-    }
+    const response = await fetch("./json/task.json");
+    play = await response.json();
+} catch (err) {
+    console.error("Failed to load task.json", err);
 }
 
 // выбираем игровое задание из json файла (массив заданий)

@@ -1,4 +1,4 @@
-import play from "./json/task.json" assert { type: "json" };
+import play from "./json/task.json" with { type: "json" };
 // выбираем игровое задание из json файла (массив заданий)
 let idTask = 2;
 let dark = false;

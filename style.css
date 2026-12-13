@@ -170,14 +170,14 @@ h1 {
     margin-left: auto;
 }
 .header_buttons__mute {
-    background-image: url(../../nonograms/assets/icons/volume-mute.png);
+    background-image: url(./assets/icons/volume-mute.png);
     background-position: center;
     background-size: cover;
     width: 35px;
     height: 35px;
 }
 .header_buttons__up {
-    background-image: url(../../nonograms/assets/icons/volume-up.png);
+    background-image: url(./assets/icons/volume-up.png);
 }
 .menu_item:hover {
     cursor: pointer;

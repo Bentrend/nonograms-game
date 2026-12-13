@@ -1,4 +1,4 @@
-import play from "../../nonograms/json/task.json" assert { type: "json" };
+import play from "./json/task.json" assert { type: "json" };
 // выбираем игровое задание из json файла (массив заданий)
 let idTask = 2;
 let dark = false;
@@ -131,9 +131,9 @@ headerButtons.append(headerButtonsMute);
 headerButtonsMute.style.backgroundImage
 
 //слушатель выключения звука******************************************
-const audioClick = new Audio("../assets/sound/click.mp3");
-const audioWin = new Audio("../assets/sound/win.mp3");
-const audioLose = new Audio("../assets/sound/lose.mp3");
+const audioClick = new Audio("./assets/sound/click.mp3");
+const audioWin = new Audio("./assets/sound/win.mp3");
+const audioLose = new Audio("./assets/sound/lose.mp3");
 let muted = true
 audioClick.muted = true;
 audioWin.muted = true;
